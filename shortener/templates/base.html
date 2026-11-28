@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}shrt{% endblock %}</title>
+  <style>
+    :root { --ink:#16202a; --muted:#68737d; --line:#e3e7eb; --accent:#2563eb; --bad:#b42318; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f6f7f9; }
+    main { max-width: 720px; margin: 0 auto; padding: 3rem 1.25rem; }
+    a { color: var(--accent); }
+    h1 { margin: 0 0 .25rem; font-size: 1.8rem; }
+    .muted { color: var(--muted); }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.5rem; margin-top:1.5rem; }
+    form { display:grid; gap:.75rem; }
+    .row { display:flex; gap:.75rem; flex-wrap:wrap; }
+    .row > * { flex:1; min-width:160px; }
+    input { font:inherit; padding:.6rem .75rem; border:1px solid #c9d0d6; border-radius:8px; width:100%; }
+    button { font:inherit; padding:.65rem 1rem; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+    .error { color: var(--bad); }
+    .short { font-size:1.25rem; font-weight:600; word-break:break-all; }
+    table { width:100%; border-collapse:collapse; }
+    td, th { padding:.4rem .25rem; border-bottom:1px solid var(--line); text-align:left; }
+    .num { text-align:right; font-variant-numeric:tabular-nums; }
+    .bar { background:var(--accent); height:10px; border-radius:3px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .big { font-size:1.6rem; font-weight:700; }
+  </style>
+</head>
+<body>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

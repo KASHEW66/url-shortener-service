@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>shrt</h1>
+<p class="muted">Short links with click stats. No sign-up, no tracking cookies.</p>
+
+<div class="panel">
+  <form method="post">
+    <input name="url" type="url" placeholder="https://example.com/a/very/long/link" required
+           value="{{ form.get('url', '') }}" maxlength="2048">
+    <div class="row">
+      <input name="alias" placeholder="custom alias (optional)" value="{{ form.get('alias', '') }}" maxlength="32">
+      <input name="expires_in_days" type="number" min="1" max="3650" placeholder="expires after N days (optional)"
+             value="{{ form.get('expires_in_days', '') }}">
+    </div>
+    <button>Shorten</button>
+  </form>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+</div>
+
+{% if created %}
+<div class="panel">
+  <div class="muted">Your short link</div>
+  <div class="short"><a href="{{ created.short_url }}">{{ created.short_url }}</a></div>
+  <p class="muted">Points to {{ created.target_url }}{% if created.expires_at %}, expires {{ created.expires_at }}{% endif %}.<br>
+    Stats: <a href="{{ url_for('web.stats_page', code=created.code) }}">{{ url_for('web.stats_page', code=created.code, _external=True) }}</a></p>
+</div>
+{% endif %}
+{% endblock %}
