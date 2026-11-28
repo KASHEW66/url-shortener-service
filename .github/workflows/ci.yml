@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pytest -q
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t url-shortener:ci .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name app -p 8000:8000 -e VISITOR_SALT=ci url-shortener:ci
+          for i in $(seq 1 20); do
+            curl -fs http://localhost:8000/healthz && break
+            sleep 1
+          done
+          code=$(curl -s -X POST http://localhost:8000/api/links \
+            -H 'Content-Type: application/json' \
+            -d '{"url": "https://example.com", "alias": "ci-check"}' -o /dev/null -w '%{http_code}')
+          test "$code" = "201"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/ci-check)" = "302"
+      - name: Container logs
+        if: always()
+        run: docker logs app || true
